@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>mono — minimalist Windows utility suite</title>
-  <meta name="description" content="Five ultra-fast, single-file Rust utilities for Windows 11 in Monochrome Glass style: monobar, monomix, monotrack, monoled, monovpn." />
+  <meta name="description" content="Six ultra-fast, single-file Rust utilities for Windows 11 in Monochrome Glass style: monobar, monomix, monotrack, monoled, monovpn, monocap." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -606,29 +606,16 @@
         </article>
 
         <!-- monovpn -->
-        <article class="card card-wide" data-repo="monovpn">
-          <div style="display:flex;flex-direction:column;gap:14px;">
-            <div class="card-top">
-              <div class="app-title">
-                <h3 class="mono">monovpn</h3>
-                <span class="ver-pill mono" data-ver>v0.1.0</span>
-              </div>
-            </div>
-            <p class="card-desc" data-i18n="descMonovpn">
-              Чистый десктопный VPN-клиент на базе sing-box: VLESS/Reality, VMess, Shadowsocks, Trojan, Hysteria2 и TUIC. Режимы TUN и системного прокси, умный роутинг РФ/LAN напрямую, живой монитор трафика по приложениям и авто-загрузка ядра sing-box.
-            </p>
-            <div class="tags mono">
-              <span class="tag">VLESS / Reality</span>
-              <span class="tag">TUN &amp; Proxy</span>
-              <span class="tag">Smart Routing</span>
-              <span class="tag">Live Traffic</span>
-            </div>
-            <div class="card-actions">
-              <a class="btn btn-primary" data-dl href="https://github.com/panicattack123123/monovpn/releases/latest" target="_blank" rel="noopener" data-i18n="btnDownload">Скачать .exe</a>
-              <a class="btn btn-ghost mono" href="https://github.com/panicattack123123/monovpn" target="_blank" rel="noopener">GitHub</a>
+        <article class="card" data-repo="monovpn">
+          <div class="card-top">
+            <div class="app-title">
+              <h3 class="mono">monovpn</h3>
+              <span class="ver-pill mono" data-ver>v0.1.0</span>
             </div>
           </div>
-
+          <p class="card-desc" data-i18n="descMonovpn">
+            Чистый десктопный VPN-клиент на базе sing-box: VLESS/Reality, VMess, Shadowsocks, Trojan, Hysteria2 и TUIC. Режимы TUN и системного прокси, умный роутинг РФ/LAN напрямую, живой монитор трафика по приложениям и авто-загрузка ядра sing-box.
+          </p>
           <div class="preview-box">
             <div class="vpn-preview mono">
               <div class="vpn-row">
@@ -654,6 +641,42 @@
                 <span>RU &amp; LAN Direct</span>
               </div>
             </div>
+          </div>
+          <div class="tags mono">
+            <span class="tag">VLESS / Reality</span>
+            <span class="tag">TUN &amp; Proxy</span>
+            <span class="tag">Smart Routing</span>
+            <span class="tag">Live Traffic</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" data-dl href="https://github.com/panicattack123123/monovpn/releases/latest" target="_blank" rel="noopener" data-i18n="btnDownload">Скачать .exe</a>
+            <a class="btn btn-ghost mono" href="https://github.com/panicattack123123/monovpn" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- monocap -->
+        <article class="card" data-repo="monocap">
+          <div class="card-top">
+            <div class="app-title">
+              <h3 class="mono">monocap</h3>
+              <span class="ver-pill mono" data-ver>v0.4.0</span>
+            </div>
+          </div>
+          <p class="card-desc" data-i18n="descMonocap">
+            Аппаратный буфер отката в RAM (NVENC / AMF / QSV, 3 дорожки WASAPI, 0 износа SSD) и DXGI-скриншоты с аннотациями (стрелки, овал, перо, размытие) в одном окне.
+          </p>
+          <div class="preview-box">
+            <img src="./assets/monocap.png" alt="monocap preview" data-zoom="./assets/monocap.png" />
+          </div>
+          <div class="tags mono">
+            <span class="tag">NVENC Replay</span>
+            <span class="tag">RAM Ring</span>
+            <span class="tag">DXGI Shots</span>
+            <span class="tag">Annotations</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" data-dl href="https://github.com/panicattack123123/monocap/releases/latest" target="_blank" rel="noopener" data-i18n="btnDownload">Скачать .exe</a>
+            <a class="btn btn-ghost mono" href="https://github.com/panicattack123123/monocap" target="_blank" rel="noopener">GitHub</a>
           </div>
         </article>
       </div>
@@ -686,7 +709,7 @@
         navApps: 'Утилиты',
         navCore: 'mono-core',
         heroTitle: 'Минималистичные утилиты для Windows без лишнего.',
-        heroSub: 'Пять быстрых нативных приложений в едином стиле Monochrome Glass: буфер обмена, микшер звука, трекер времени, управление LED-лентой и VPN-клиент. Один .exe — без Electron и установщиков.',
+        heroSub: 'Шесть быстрых нативных приложений в едином стиле Monochrome Glass: буфер обмена, микшер звука, трекер времени, управление LED-лентой, VPN-клиент и откаты + скриншоты. Один .exe — без Electron и установщиков.',
         heroCta: 'Выбрать и скачать',
         statApps: 'приложений',
         statBin: 'один .exe',
@@ -699,13 +722,14 @@
         descMonotrack: 'Минималистичный трекер экранного времени Windows с разбивкой по сайтам, категориями, медиа-байпасом AFK и локальной базой без телеметрии.',
         descMonoled: 'Контроллер Bluetooth LE LED-лент (ELK-BLEDOM / Lotus Lantern) с нативным GDI Ambilight (<0.5 мс/кадр) и цветомузыкой через WASAPI Loopback FFT.',
         descMonovpn: 'Чистый десктопный VPN-клиент на базе sing-box: VLESS/Reality, VMess, Shadowsocks, Trojan, Hysteria2 и TUIC. Режимы TUN и системного прокси, умный роутинг РФ/LAN напрямую, живой монитор трафика по приложениям и авто-загрузка ядра sing-box.',
-        coreDesc: 'Общий Rust-крейт, на котором построены все 5 приложений: палитра Monochrome Glass, шрифты, Win32 DWM/tray/single-instance хелперы и тихий апдейтер без попапов.'
+        descMonocap: 'Аппаратный буфер отката в RAM (NVENC / AMF / QSV, 3 дорожки WASAPI, 0 износа SSD) и DXGI-скриншоты с аннотациями (стрелки, овал, перо, размытие) в одном окне.',
+        coreDesc: 'Общий Rust-крейт, на котором построены все 6 приложений: палитра Monochrome Glass, шрифты, Win32 DWM/tray/single-instance хелперы и тихий апдейтер без попапов.'
       },
       en: {
         navApps: 'Utilities',
         navCore: 'mono-core',
         heroTitle: 'Minimalist Windows utilities, zero bloat.',
-        heroSub: 'Five fast native Rust apps unified by the Monochrome Glass design language: clipboard manager, audio mixer, screen-time tracker, BLE LED controller, and sing-box VPN client. Single portable .exe — no Electron, no installers.',
+        heroSub: 'Six fast native Rust apps unified by the Monochrome Glass design language: clipboard manager, audio mixer, screen-time tracker, BLE LED controller, sing-box VPN client, and instant replay + screenshots. Single portable .exe — no Electron, no installers.',
         heroCta: 'Browse & Download',
         statApps: 'utilities',
         statBin: 'single .exe',
@@ -718,7 +742,8 @@
         descMonotrack: 'Minimalist Windows screen-time tracker with browser site breakdown, custom categories, Media AFK bypass, and 100% local storage.',
         descMonoled: 'Bluetooth LE LED strip controller (ELK-BLEDOM / Lotus Lantern) with native GDI Ambilight (<0.5 ms/frame) and WASAPI Loopback FFT Music Sync.',
         descMonovpn: 'Clean desktop VPN client powered by sing-box: VLESS/Reality, VMess, Shadowsocks, Trojan, Hysteria2 & TUIC. TUN and System Proxy modes, smart bypass routing, live per-app traffic monitor, and automatic sing-box core setup.',
-        coreDesc: 'Shared Rust crate powering all 5 utilities: Monochrome Glass palette, typography, Win32 DWM/tray/single-instance helpers, and silent zero-popup GitHub updater.'
+        descMonocap: 'Hardware-accelerated RAM instant replay buffer (NVENC / AMF / QSV, 3-track WASAPI, zero SSD wear) and DXGI screenshots with built-in annotations (arrows, ellipse, freehand, blur) in one tray app.',
+        coreDesc: 'Shared Rust crate powering all 6 utilities: Monochrome Glass palette, typography, Win32 DWM/tray/single-instance helpers, and silent zero-popup GitHub updater.'
       }
     };
 
