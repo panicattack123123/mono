@@ -3,8 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>mono — minimalist Windows utility suite</title>
-  <meta name="description" content="Six ultra-fast, single-file Rust utilities for Windows 11 in Monochrome Glass style: monobar, monomix, monotrack, monoled, monovpn, monocap." />
+  <title>mono — monohub и 6 нативных утилит для Windows 11</title>
+  <meta name="description" content="monohub и 6 ультралёгких нативных утилит для Windows 11 на Rust в стиле Monochrome Glass: monobar, monomix, monotrack, monoled, monovpn, monocap. ~7 MB, portable .exe, без Electron и телеметрии." />
+  <meta name="theme-color" content="#09090B" />
+
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="mono — нативные утилиты для Windows 11" />
+  <meta property="og:description" content="monohub и 6 ультралёгких Rust-утилит вместо тяжёлого Electron-софта. ~7 MB, portable, без телеметрии." />
+  <meta property="og:image" content="https://panicattack123123.github.io/mono/assets/og-image.png" />
+  <meta property="og:url" content="https://panicattack123123.github.io/mono/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="mono — нативные утилиты для Windows 11" />
+  <meta name="twitter:description" content="monohub и 6 ультралёгких Rust-утилит вместо тяжёлого Electron-софта. ~7 MB, portable, без телеметрии." />
+  <meta name="twitter:image" content="https://panicattack123123.github.io/mono/assets/og-image.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -12,14 +25,22 @@
     :root {
       --bg: #09090b;
       --card: #111114;
+      --card-hover: #15151a;
       --surface: #18181b;
-      --hover: #222227;
+      --surface-btn: #1c1c22;
+      --surface-btn-hover: #27272e;
       --border: #222228;
+      --border-card: #27272a;
+      --border-btn: #2e2e36;
       --border-strong: #3c3c46;
+      --divider: #1c1c22;
       --text: #fafafa;
+      --text-soft: #d4d4d8;
       --secondary: #a1a1aa;
       --muted: #71717a;
-      --radius: 14px;
+      --dim: #52525b;
+      --radius: 12px;
+      --glass-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,9 +52,9 @@
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       background-image:
-        radial-gradient(900px 420px at 50% -120px, rgba(255,255,255,0.055), transparent 65%);
+        radial-gradient(960px 440px at 50% -120px, rgba(255, 255, 255, 0.06), transparent 66%);
     }
-    code, .mono { font-family: 'JetBrains Mono', monospace; }
+    code, kbd, .mono { font-family: 'JetBrains Mono', monospace; }
 
     .wrap {
       max-width: 1120px;
@@ -41,13 +62,14 @@
       padding: 0 24px;
     }
 
-    /* Nav */
+    /* Sticky Header (62px) */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
       backdrop-filter: blur(14px);
-      background: rgba(9, 9, 11, 0.78);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(9, 9, 11, 0.8);
       border-bottom: 1px solid var(--border);
     }
     .nav {
@@ -64,19 +86,21 @@
       text-decoration: none;
       color: var(--text);
       font-weight: 600;
+      font-size: 15px;
       letter-spacing: -0.02em;
+      flex-shrink: 0;
     }
     .brand-dot {
       width: 10px;
       height: 10px;
       border-radius: 3px;
       background: var(--text);
-      box-shadow: 0 0 14px rgba(250,250,250,0.45);
+      box-shadow: 0 0 14px rgba(250, 250, 250, 0.45);
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 4px;
       flex-wrap: wrap;
     }
     .nav-links a {
@@ -85,13 +109,14 @@
       font-size: 13px;
       padding: 6px 10px;
       border-radius: 7px;
-      transition: color .15s, background .15s;
+      transition: color 0.15s, background 0.15s;
     }
     .nav-links a:hover {
       color: var(--text);
       background: var(--surface);
     }
     .lang-btn {
+      margin-left: 4px;
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border-strong);
@@ -100,125 +125,196 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
       cursor: pointer;
-      transition: background .15s, border-color .15s;
+      transition: background 0.15s, border-color 0.15s;
     }
-    .lang-btn:hover { background: var(--hover); border-color: var(--text); }
+    .lang-btn:hover { background: var(--surface-btn-hover); border-color: var(--text); }
 
-    /* Hero */
-    .hero {
-      padding: 72px 0 48px;
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 36px;
-      align-items: center;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--secondary);
-      font-size: 12px;
-      margin-bottom: 18px;
-    }
-    .badge span { color: var(--text); }
-    h1 {
-      font-size: clamp(34px, 4.8vw, 52px);
-      line-height: 1.08;
-      letter-spacing: -0.035em;
-      margin-bottom: 16px;
-    }
-    .hero p {
-      color: var(--secondary);
-      font-size: 16px;
-      max-width: 520px;
-      margin-bottom: 26px;
-    }
-    .hero-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 16px;
-      border-radius: 9px;
+      padding: 10px 18px;
+      border-radius: 8px;
       font-size: 13.5px;
       font-weight: 500;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform .12s, background .15s, border-color .15s, color .15s;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s, color 0.15s;
+      white-space: nowrap;
     }
     .btn:active { transform: translateY(1px); }
     .btn-primary {
       background: var(--text);
       color: var(--bg);
       border-color: var(--text);
+      font-weight: 600;
     }
-    .btn-primary:hover { background: #e4e4e7; }
+    .btn-primary:hover { background: #e4e4e7; border-color: #e4e4e7; }
+    .btn-primary .btn-meta {
+      font-size: 11px;
+      font-weight: 500;
+      color: #52525b;
+      padding-left: 6px;
+      border-left: 1px solid rgba(9, 9, 11, 0.18);
+    }
     .btn-ghost {
       background: var(--surface);
       color: var(--text);
       border-color: var(--border-strong);
     }
-    .btn-ghost:hover { background: var(--hover); border-color: var(--secondary); }
+    .btn-ghost:hover { background: var(--surface-btn-hover); border-color: var(--secondary); }
+    .btn-calm {
+      background: var(--surface-btn);
+      color: var(--text);
+      border-color: var(--border-btn);
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+    }
+    .btn-calm:hover {
+      background: var(--surface-btn-hover);
+      border-color: var(--border-strong);
+    }
 
+    /* Hero */
+    .hero {
+      padding: 64px 0 42px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border-card);
+      box-shadow: var(--glass-sheen);
+      color: var(--secondary);
+      font-size: 12px;
+      margin-bottom: 18px;
+    }
+    .badge span { color: var(--text); }
+    h1 {
+      font-size: clamp(32px, 4.6vw, 50px);
+      line-height: 1.07;
+      letter-spacing: -0.035em;
+      margin-bottom: 16px;
+    }
+    .hero-sub {
+      color: var(--secondary);
+      font-size: 15.5px;
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .hero-caption {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
     .hero-stats {
       display: flex;
       gap: 22px;
       flex-wrap: wrap;
       color: var(--muted);
       font-size: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--divider);
     }
     .hero-stats strong {
       color: var(--text);
       font-weight: 600;
     }
+    .stars-stat { display: none; }
+    .stars-stat.visible { display: inline; }
 
-    .showcase-frame {
+    /* Windows 11 DWM showcase frame */
+    .dwm-frame {
       background: var(--card);
       border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 10px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+      border-radius: 14px;
+      padding: 9px;
+      box-shadow:
+        0 26px 76px rgba(0, 0, 0, 0.72),
+        var(--glass-sheen);
     }
-    .showcase-bar {
+    .dwm-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 2px 6px 10px;
+      padding: 2px 6px 9px;
       font-size: 11px;
       color: var(--muted);
     }
-    .dots { display: flex; gap: 6px; }
-    .dots i {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--border-strong); display: block;
+    .dwm-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--secondary);
     }
-    .showcase-frame img {
-      width: 100%;
+    .dwm-title i {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--text);
       display: block;
-      border-radius: 10px;
+    }
+    .dwm-controls {
+      display: flex;
+      gap: 7px;
+      color: var(--dim);
+      font-size: 11px;
+    }
+    .dwm-media {
+      position: relative;
+      border-radius: 9px;
+      overflow: hidden;
       border: 1px solid var(--border);
+      background: #09090b;
+      aspect-ratio: 16 / 9;
       cursor: zoom-in;
     }
+    .dwm-media video,
+    .dwm-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .dwm-badge {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(9, 9, 11, 0.8);
+      border: 1px solid var(--border-strong);
+      color: var(--text-soft);
+      font-size: 10px;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
 
-    /* Section */
-    .section { padding: 36px 0 64px; }
+    /* Section base */
+    .section { padding: 38px 0; }
     .section-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       flex-wrap: wrap;
     }
     .section-label {
@@ -229,36 +325,73 @@
       margin-bottom: 6px;
     }
     .section-head h2 {
-      font-size: 26px;
+      font-size: clamp(22px, 3vw, 28px);
       letter-spacing: -0.025em;
     }
+    .section-sub {
+      color: var(--secondary);
+      font-size: 13.5px;
+      margin-top: 4px;
+    }
 
-    /* App Grid */
+    /* #hub — 4 glass benefit cards */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .hub-card {
+      background: var(--card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: var(--glass-sheen);
+      transition: background 0.18s, border-color 0.18s;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hub-card:hover {
+      background: var(--card-hover);
+      border-color: var(--border-strong);
+    }
+    .hub-num {
+      font-size: 11px;
+      color: var(--dim);
+      letter-spacing: 0.06em;
+    }
+    .hub-card h3 {
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    .hub-card p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--secondary);
+    }
+
+    /* #apps — 2x3 Utility Cards (Monochrome Glass monohub style) */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-card);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 16px;
+      box-shadow: var(--glass-sheen);
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      transition: border-color .18s, transform .18s;
+      gap: 12px;
+      transition: background 0.18s, border-color 0.18s;
     }
     .card:hover {
+      background: var(--card-hover);
       border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-    .card-wide {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 22px;
-      align-items: center;
     }
     .card-top {
       display: flex;
@@ -269,40 +402,44 @@
     .app-title {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      min-width: 0;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text);
+      box-shadow: 0 0 8px rgba(250, 250, 250, 0.45);
+      flex-shrink: 0;
     }
     .app-title h3 {
-      font-size: 19px;
+      font-size: 17px;
+      font-weight: 600;
       letter-spacing: -0.02em;
+      color: var(--text);
     }
-    .ver-pill {
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 6px;
+    .ver-inline {
+      font-size: 11.5px;
+      color: var(--dim);
+    }
+    .kbd-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 5px;
       background: var(--surface);
-      border: 1px solid var(--border-strong);
-      color: var(--secondary);
-    }
-    .card-desc {
-      color: var(--secondary);
-      font-size: 14px;
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .tag {
+      border: 1px solid var(--border-card);
       font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
+      color: var(--text-soft);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
+    .kbd-badge.muted { color: var(--muted); }
+
     .preview-box {
       position: relative;
-      border-radius: 10px;
+      border-radius: 9px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -314,41 +451,35 @@
     .preview-box img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
       cursor: zoom-in;
     }
     .gif-badge {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(9, 9, 11, 0.82);
+      top: 9px;
+      right: 9px;
+      background: rgba(9, 9, 11, 0.84);
       border: 1px solid var(--border-strong);
       color: var(--text);
       font-size: 10px;
       padding: 2px 7px;
       border-radius: 5px;
       backdrop-filter: blur(6px);
+      z-index: 2;
     }
-    .card-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: auto;
-    }
-    .card-actions .btn { padding: 8px 13px; font-size: 12.5px; }
 
-    /* monovpn clean schematic preview */
-    .vpn-preview {
+    /* monovpn graceful fallback schematic */
+    .vpn-fallback {
       width: 100%;
       height: 100%;
       padding: 18px;
-      display: flex;
+      display: none;
       flex-direction: column;
       justify-content: space-between;
       background: linear-gradient(180deg, #0d0d10 0%, #09090b 100%);
     }
+    .vpn-fallback.active { display: flex; }
     .vpn-row {
       display: flex;
       align-items: center;
@@ -356,18 +487,18 @@
       gap: 10px;
     }
     .vpn-pill {
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 3px 9px;
+      border-radius: 5px;
       background: var(--surface);
       border: 1px solid var(--border-strong);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text);
     }
     .vpn-bars {
       display: flex;
       align-items: flex-end;
       gap: 4px;
-      height: 62px;
+      height: 68px;
       padding: 8px;
       border-radius: 8px;
       background: var(--card);
@@ -381,27 +512,227 @@
     }
     .vpn-bars span:nth-child(odd) { background: #fafafa; }
     @keyframes pulseBar {
-      0%, 100% { opacity: .45; }
+      0%, 100% { opacity: 0.45; }
       50% { opacity: 1; }
     }
 
-    /* Core strip */
-    .core-strip {
-      margin-top: 22px;
-      background: var(--card);
+    .card-desc {
+      color: var(--secondary);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
+      color: var(--muted);
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--divider);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
-    .core-strip p { color: var(--secondary); font-size: 13.5px; margin-top: 4px; }
+    .gh-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dim);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: color 0.15s, background 0.15s, border-color 0.15s;
+      text-decoration: none;
+    }
+    .gh-icon-btn:hover {
+      color: var(--text);
+      background: var(--surface-btn);
+      border-color: var(--border-card);
+    }
+    .gh-icon-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* #compare — Comparison table + All hotkeys strip */
+    .compare-card {
+      background: var(--card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius);
+      box-shadow: var(--glass-sheen);
+      overflow: hidden;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--divider);
+    }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: rgba(24, 24, 27, 0.45);
+      font-weight: 600;
+    }
+    .compare-table td.col-metric {
+      color: var(--secondary);
+      font-weight: 500;
+      width: 28%;
+    }
+    .compare-table td.col-mono {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .compare-table td.col-classic {
+      color: var(--muted);
+    }
+
+    .hotkeys-strip {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--glass-sheen);
+    }
+    .hotkeys-head {
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .hotkeys-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .hk-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: #0d0d10;
+      border: 1px solid var(--border);
+    }
+    .hk-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .hk-app {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .hk-desc {
+      font-size: 12px;
+      color: var(--secondary);
+      line-height: 1.35;
+    }
+
+    /* #faq — Native <details> Monochrome Glass accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    details.faq-item {
+      background: var(--card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius);
+      box-shadow: var(--glass-sheen);
+      transition: border-color 0.18s, background 0.18s;
+      overflow: hidden;
+    }
+    details.faq-item:hover,
+    details.faq-item[open] {
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+    }
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text);
+      user-select: none;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    .faq-chevron {
+      width: 20px;
+      height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 15px;
+      transition: transform 0.2s ease, color 0.15s;
+      flex-shrink: 0;
+    }
+    details.faq-item[open] .faq-chevron {
+      transform: rotate(45deg);
+      color: var(--text);
+    }
+    .faq-body {
+      padding: 0 18px 16px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--secondary);
+      border-top: 1px solid var(--divider);
+      padding-top: 12px;
+    }
+
+    /* #core strip */
+    .core-strip {
+      background: var(--card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--glass-sheen);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .core-strip:hover {
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+    }
+    .core-strip p { color: var(--secondary); font-size: 13.5px; margin-top: 5px; max-width: 680px; }
 
     /* Footer */
     footer {
+      margin-top: 24px;
       border-top: 1px solid var(--border);
       padding: 28px 0 42px;
       color: var(--muted);
@@ -420,8 +751,8 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(0,0,0,0.86);
-      backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -429,17 +760,37 @@
       cursor: zoom-out;
     }
     .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: min(1040px, 94vw);
+    .lightbox img,
+    .lightbox video {
+      max-width: min(1080px, 94vw);
       max-height: 88vh;
       border-radius: 12px;
       border: 1px solid var(--border-strong);
-      box-shadow: 0 30px 90px rgba(0,0,0,0.8);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+      background: #09090b;
     }
 
+    /* Responsive (TikTok mobile & tablet) */
     @media (max-width: 860px) {
-      .hero, .grid, .card-wide { grid-template-columns: 1fr; }
-      .hero { padding-top: 42px; }
+      .wrap { padding: 0 16px; }
+      .nav { height: auto; min-height: 58px; padding: 10px 0; flex-wrap: wrap; gap: 10px; }
+      .nav-links { width: 100%; justify-content: space-between; gap: 2px; }
+      .nav-links a { font-size: 12.5px; padding: 5px 7px; }
+      .hero { grid-template-columns: 1fr; padding: 34px 0 24px; gap: 26px; }
+      .hero-actions .btn { flex: 1 1 auto; }
+      .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .grid { grid-template-columns: 1fr; }
+      .hotkeys-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .compare-table th,
+      .compare-table td { padding: 11px 12px; font-size: 12.5px; }
+      .compare-table td.col-metric { width: 32%; }
+    }
+    @media (max-width: 480px) {
+      .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hub-card { padding: 14px 12px; }
+      .hub-card h3 { font-size: 13.5px; }
+      .hub-card p { font-size: 12px; }
+      .hotkeys-list { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -451,50 +802,98 @@
         <span>mono suite</span>
       </a>
       <nav class="nav-links">
+        <a href="#hub">monohub</a>
         <a href="#apps" data-i18n="navApps">Утилиты</a>
-        <a href="#core" data-i18n="navCore">mono-core</a>
+        <a href="#compare" data-i18n="navCompare">Сравнение</a>
+        <a href="#faq">FAQ</a>
         <a href="https://github.com/panicattack123123" target="_blank" rel="noopener">GitHub</a>
-        <button class="lang-btn" id="langToggle" type="button">EN</button>
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
+    <!-- HERO (focus on monohub) -->
     <section class="hero">
       <div>
         <div class="badge mono">
-          <span>Rust + Win32</span> · Windows 11 · Portable .exe
+          <span>Rust + Win32</span> · Windows 11 · Open Source
         </div>
-        <h1 data-i18n="heroTitle">Минималистичные утилиты для Windows без лишнего.</h1>
-        <p data-i18n="heroSub">
-          Пять быстрых нативных приложений в едином стиле Monochrome Glass: буфер обмена, микшер звука, трекер времени, управление LED-лентой и VPN-клиент. Один .exe — без Electron и установщиков.
+        <h1 data-i18n="heroTitle">Вся линейка mono в одном окне.</h1>
+        <p class="hero-sub" data-i18n="heroSub">
+          Замените тяжёлые программы на 6 ультралёгких утилит в стиле Monochrome Glass через единый monohub — без установщиков, Electron и телеметрии.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#apps" data-i18n="heroCta">Выбрать и скачать</a>
-          <a class="btn btn-ghost mono" href="https://github.com/panicattack123123/mono-core" target="_blank" rel="noopener">mono-core →</a>
+          <a class="btn btn-primary" id="hubDownloadBtn" href="https://github.com/panicattack123123/monohub/releases/latest" target="_blank" rel="noopener">
+            <span data-i18n="heroCtaHub">Скачать monohub</span>
+            <span class="btn-meta mono" id="hubMeta">v0.1.0</span>
+          </a>
+          <a class="btn btn-ghost" href="#apps" data-i18n="heroCtaApps">Утилиты по отдельности ↓</a>
         </div>
+        <div class="hero-caption mono" data-i18n="heroCaption">Portable .exe · ~7 MB · MIT · без установки</div>
         <div class="hero-stats mono">
-          <span><strong>5</strong> <span data-i18n="statApps">приложений</span></span>
+          <span><strong data-i18n="statHubCount">1 хаб + 6</strong> <span data-i18n="statApps">утилит</span></span>
           <span><strong>~7 MB</strong> <span data-i18n="statBin">один .exe</span></span>
-          <span><strong>0</strong> Electron / WebView</span>
+          <span><strong>0</strong> <span data-i18n="statBloat">Electron / телеметрии</span></span>
+          <span class="stars-stat" id="starsStat"><strong id="starsCount">★ 0</strong> GitHub</span>
         </div>
       </div>
 
-      <div class="showcase-frame">
-        <div class="showcase-bar mono">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <span>mono suite · live preview</span>
-          <span>GIF</span>
+      <div class="dwm-frame">
+        <div class="dwm-bar mono">
+          <span class="dwm-title"><i></i> monohub · Windows 11</span>
+          <div class="dwm-controls" aria-hidden="true"><span>—</span><span>□</span><span>×</span></div>
         </div>
-        <img src="./assets/suite.gif" alt="mono suite preview" data-zoom="./assets/suite.gif" />
+        <div class="dwm-media" id="heroMedia" role="button" tabindex="0" aria-label="Zoom preview">
+          <video id="heroVideo" autoplay loop muted playsinline poster="./assets/monohub.png">
+            <source src="./assets/hero.mp4" type="video/mp4" />
+          </video>
+          <img id="heroFallbackImg" src="./assets/monohub.png" alt="monohub preview" style="display:none" />
+          <span class="dwm-badge mono" id="heroMediaBadge">MP4 · 60 FPS</span>
+        </div>
       </div>
     </section>
 
+    <!-- #hub — WHY START WITH MONOHUB -->
+    <section class="section" id="hub">
+      <div class="section-head">
+        <div>
+          <div class="section-label mono" data-i18n="hubEyebrow">ТОЧКА ВХОДА</div>
+          <h2 data-i18n="hubTitle">Почему лучше начинать с monohub</h2>
+        </div>
+      </div>
+
+      <div class="hub-grid">
+        <article class="hub-card">
+          <span class="hub-num mono">01</span>
+          <h3 data-i18n="hub1Title">Установка и обновления в 1 клик</h3>
+          <p data-i18n="hub1Desc">Сам скачивает, проверяет и безопасно обновляет все утилиты напрямую с GitHub Releases.</p>
+        </article>
+        <article class="hub-card">
+          <span class="hub-num mono">02</span>
+          <h3 data-i18n="hub2Title">Одна иконка в трее</h3>
+          <p data-i18n="hub2Desc">Сворачивает все 6 запущенных утилит в одну иконку monohub. При закрытии хаба иконки возвращаются.</p>
+        </article>
+        <article class="hub-card">
+          <span class="hub-num mono">03</span>
+          <h3 data-i18n="hub3Title">Умный поиск без дублей</h3>
+          <p data-i18n="hub3Desc">Находит уже установленные и запущенные утилиты на ПК (включая внешние папки) и не качает их повторно.</p>
+        </article>
+        <article class="hub-card">
+          <span class="hub-num mono">04</span>
+          <h3 data-i18n="hub4Title">Единый контроль</h3>
+          <p data-i18n="hub4Desc">Живое потребление RAM, iOS-тумблеры запуска, автозапуск и пакетные команды («Запустить все» / «Стоп все»).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- #apps — 6 STANDALONE UTILITIES -->
     <section class="section" id="apps">
       <div class="section-head">
         <div>
           <div class="section-label mono" data-i18n="appsEyebrow">КОЛЛЕКЦИЯ</div>
-          <h2 data-i18n="appsTitle">Все утилиты mono suite</h2>
+          <h2 data-i18n="appsTitle">6 утилит mono suite</h2>
+          <p class="section-sub" data-i18n="appsSub">Можно скачать по отдельности, если нужна только одна утилита</p>
         </div>
         <span class="mono" style="font-size:12px;color:var(--muted)" data-i18n="appsHint">Ссылки на .exe подтягиваются с GitHub Releases автоматически</span>
       </div>
@@ -504,25 +903,29 @@
         <article class="card" data-repo="monobar">
           <div class="card-top">
             <div class="app-title">
+              <span class="status-dot" aria-hidden="true"></span>
               <h3 class="mono">monobar</h3>
-              <span class="ver-pill mono" data-ver>v0.3.0</span>
+              <span class="ver-inline mono" data-ver>v0.3.0</span>
             </div>
+            <kbd class="kbd-badge">Alt+Space</kbd>
+          </div>
+          <div class="preview-box">
+            <img src="./assets/monobar.png" alt="monobar screenshot" data-zoom="./assets/monobar.png" loading="lazy" />
           </div>
           <p class="card-desc" data-i18n="descMonobar">
-            Быстрый менеджер буфера обмена (текст, скриншоты, файлы), заметки, мгновенный калькулятор, таймеры и секундомер по Alt+Space.
+            Быстрый менеджер буфера обмена (текст, скриншоты, файлы), заметки, мгновенный калькулятор, таймеры и секундомер.
           </p>
-          <div class="preview-box">
-            <img src="./assets/monobar.png" alt="monobar screenshot" data-zoom="./assets/monobar.png" />
-          </div>
           <div class="tags mono">
-            <span class="tag">Alt+Space</span>
             <span class="tag">Clipboard</span>
             <span class="tag">Notes</span>
-            <span class="tag">Calc &amp; Timers</span>
+            <span class="tag">Calculator</span>
+            <span class="tag">Timers</span>
           </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" data-dl href="https://github.com/panicattack123123/monobar/releases/latest" target="_blank" rel="noopener" data-i18n="btnDownload">Скачать .exe</a>
-            <a class="btn btn-ghost mono" href="https://github.com/panicattack123123/monobar" target="_blank" rel="noopener">GitHub</a>
+          <div class="card-footer">
+            <a class="btn btn-calm" data-dl href="https://github.com/panicattack123123/monobar/releases/latest" target="_blank" rel="noopener" data-i18n="btnDownload">Скачать .exe</a>
+            <a class="gh-icon-btn" href="https://github.com/panicattack123123/monobar" target="_blank" rel="noopener" title="GitHub" aria-label="monobar on GitHub">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            </a>
           </div>
         </article>
 
@@ -530,25 +933,29 @@
         <article class="card" data-repo="monomix">
           <div class="card-top">
             <div class="app-title">
+              <span class="status-dot" aria-hidden="true"></span>
               <h3 class="mono">monomix</h3>
-              <span class="ver-pill mono" data-ver>v0.3.0</span>
+              <span class="ver-inline mono" data-ver>v0.3.0</span>
             </div>
+            <kbd class="kbd-badge">Alt+Wheel</kbd>
+          </div>
+          <div class="preview-box">
+            <img src="./assets/monomix.png" alt="monomix screenshot" data-zoom="./assets/monomix.png" loading="lazy" />
           </div>
           <p class="card-desc" data-i18n="descMonomix">
             Поканальный WASAPI-микшер громкости приложений, авто-дакинг под голос/звонки, быстрый свитч устройств и монохромный OSD.
           </p>
-          <div class="preview-box">
-            <img src="./assets/monomix.png" alt="monomix screenshot" data-zoom="./assets/monomix.png" />
-          </div>
           <div class="tags mono">
             <span class="tag">WASAPI</span>
             <span class="tag">Auto-Ducking</span>
             <span class="tag">OSD</span>
             <span class="tag">Volume Lock</span>
           </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" data-dl href="https://github.com/panicattack123123/monomix/releases/latest" target="_blank" rel="noopener" data-i18n="btnDownload">Скачать .exe</a>
-            <a class="btn btn-ghost mono" href="https://github.com/panicattack123123/monomix" target="_blank" rel="noopener">GitHub</a>
+          <div class="card-footer">
+            <a class="btn btn-calm" data-dl href="https://github.com/panicattack123123/monomix/releases/latest" target="_blank" rel="noopener" data-i18n="btnDownload">Скачать .exe</a>
+            <a class="gh-icon-btn" href="https://github.com/panicattack123123/monomix" target="_blank" rel="noopener" title="GitHub" aria-label="monomix on GitHub">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            </a>
           </div>
         </article>
 
@@ -556,25 +963,29 @@
         <article class="card" data-repo="monotrack">
           <div class="card-top">
             <div class="app-title">
+              <span class="status-dot" aria-hidden="true"></span>
               <h3 class="mono">monotrack</h3>
-              <span class="ver-pill mono" data-ver>v0.3.0</span>
+              <span class="ver-inline mono" data-ver>v0.3.0</span>
             </div>
+            <kbd class="kbd-badge muted">Tray</kbd>
+          </div>
+          <div class="preview-box">
+            <img src="./assets/monotrack.png" alt="monotrack screenshot" data-zoom="./assets/monotrack.png" loading="lazy" />
           </div>
           <p class="card-desc" data-i18n="descMonotrack">
             Минималистичный трекер экранного времени Windows с разбивкой по сайтам, категориями, медиа-байпасом AFK и локальной базой без телеметрии.
           </p>
-          <div class="preview-box">
-            <img src="./assets/monotrack.png" alt="monotrack screenshot" data-zoom="./assets/monotrack.png" />
-          </div>
           <div class="tags mono">
             <span class="tag">Screen Time</span>
             <span class="tag">Media AFK</span>
             <span class="tag">CSV Export</span>
             <span class="tag">Local-only</span>
           </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" data-dl href="https://github.com/panicattack123123/monotrack/releases/latest" target="_blank" rel="noopener" data-i18n="btnDownload">Скачать .exe</a>
-            <a class="btn btn-ghost mono" href="https://github.com/panicattack123123/monotrack" target="_blank" rel="noopener">GitHub</a>
+          <div class="card-footer">
+            <a class="btn btn-calm" data-dl href="https://github.com/panicattack123123/monotrack/releases/latest" target="_blank" rel="noopener" data-i18n="btnDownload">Скачать .exe</a>
+            <a class="gh-icon-btn" href="https://github.com/panicattack123123/monotrack" target="_blank" rel="noopener" title="GitHub" aria-label="monotrack on GitHub">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            </a>
           </div>
         </article>
 
@@ -582,26 +993,30 @@
         <article class="card" data-repo="monoled">
           <div class="card-top">
             <div class="app-title">
+              <span class="status-dot" aria-hidden="true"></span>
               <h3 class="mono">monoled</h3>
-              <span class="ver-pill mono" data-ver>v0.2.0</span>
+              <span class="ver-inline mono" data-ver>v0.3.0</span>
             </div>
+            <kbd class="kbd-badge">Ctrl+Alt+E</kbd>
           </div>
-          <p class="card-desc" data-i18n="descMonoled">
-            Контроллер Bluetooth LE LED-лент (ELK-BLEDOM / Lotus Lantern) с нативным GDI Ambilight (&lt;0.5 мс/кадр) и цветомузыкой через WASAPI Loopback FFT.
-          </p>
           <div class="preview-box">
             <span class="gif-badge mono">GIF · Light &amp; Sync</span>
-            <img src="./assets/monoled.gif" alt="monoled animated preview" data-zoom="./assets/monoled.gif" />
+            <img src="./assets/monoled.gif" alt="monoled animated preview" data-zoom="./assets/monoled.gif" loading="lazy" />
           </div>
+          <p class="card-desc" data-i18n="descMonoled">
+            Контроллер Bluetooth LE LED-лент (ELK-BLEDOM / Lotus Lantern) с нативным GDI Ambilight (&lt;0.5 мс/кадр) и светомузыкой через WASAPI Loopback FFT.
+          </p>
           <div class="tags mono">
             <span class="tag">WinRT BLE</span>
             <span class="tag">Ambilight</span>
             <span class="tag">WASAPI FFT</span>
             <span class="tag">Hotkeys</span>
           </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" data-dl href="https://github.com/panicattack123123/monoled/releases/latest" target="_blank" rel="noopener" data-i18n="btnDownload">Скачать .exe</a>
-            <a class="btn btn-ghost mono" href="https://github.com/panicattack123123/monoled" target="_blank" rel="noopener">GitHub</a>
+          <div class="card-footer">
+            <a class="btn btn-calm" data-dl href="https://github.com/panicattack123123/monoled/releases/latest" target="_blank" rel="noopener" data-i18n="btnDownload">Скачать .exe</a>
+            <a class="gh-icon-btn" href="https://github.com/panicattack123123/monoled" target="_blank" rel="noopener" title="GitHub" aria-label="monoled on GitHub">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            </a>
           </div>
         </article>
 
@@ -609,17 +1024,17 @@
         <article class="card" data-repo="monovpn">
           <div class="card-top">
             <div class="app-title">
+              <span class="status-dot" aria-hidden="true"></span>
               <h3 class="mono">monovpn</h3>
-              <span class="ver-pill mono" data-ver>v0.1.0</span>
+              <span class="ver-inline mono" data-ver>v0.1.0</span>
             </div>
+            <kbd class="kbd-badge">Ctrl+Alt+V</kbd>
           </div>
-          <p class="card-desc" data-i18n="descMonovpn">
-            Чистый десктопный VPN-клиент на базе sing-box: VLESS/Reality, VMess, Shadowsocks, Trojan, Hysteria2 и TUIC. Режимы TUN и системного прокси, умный роутинг РФ/LAN напрямую, живой монитор трафика по приложениям и авто-загрузка ядра sing-box.
-          </p>
           <div class="preview-box">
-            <div class="vpn-preview mono">
+            <img id="vpnPreviewImg" src="./assets/monovpn.png" alt="monovpn screenshot" data-zoom="./assets/monovpn.png" loading="lazy" />
+            <div class="vpn-fallback mono" id="vpnFallback">
               <div class="vpn-row">
-                <span style="font-size:12px;color:var(--text)">● monovpn · Proxy ON</span>
+                <span style="font-size:12px;color:var(--text)">● monovpn · TUN ON</span>
                 <span class="vpn-pill">VLESS · REALITY</span>
               </div>
               <div class="vpn-bars" aria-hidden="true">
@@ -642,15 +1057,20 @@
               </div>
             </div>
           </div>
+          <p class="card-desc" data-i18n="descMonovpn">
+            Чистый VPN-клиент на базе sing-box: VLESS/Reality, VMess, Shadowsocks, Trojan, Hysteria2 и TUIC. TUN и прокси, умный роутинг и живой монитор трафика.
+          </p>
           <div class="tags mono">
             <span class="tag">VLESS / Reality</span>
             <span class="tag">TUN &amp; Proxy</span>
             <span class="tag">Smart Routing</span>
             <span class="tag">Live Traffic</span>
           </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" data-dl href="https://github.com/panicattack123123/monovpn/releases/latest" target="_blank" rel="noopener" data-i18n="btnDownload">Скачать .exe</a>
-            <a class="btn btn-ghost mono" href="https://github.com/panicattack123123/monovpn" target="_blank" rel="noopener">GitHub</a>
+          <div class="card-footer">
+            <a class="btn btn-calm" data-dl href="https://github.com/panicattack123123/monovpn/releases/latest" target="_blank" rel="noopener" data-i18n="btnDownload">Скачать .exe</a>
+            <a class="gh-icon-btn" href="https://github.com/panicattack123123/monovpn" target="_blank" rel="noopener" title="GitHub" aria-label="monovpn on GitHub">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            </a>
           </div>
         </article>
 
@@ -658,34 +1078,176 @@
         <article class="card" data-repo="monocap">
           <div class="card-top">
             <div class="app-title">
+              <span class="status-dot" aria-hidden="true"></span>
               <h3 class="mono">monocap</h3>
-              <span class="ver-pill mono" data-ver>v0.4.0</span>
+              <span class="ver-inline mono" data-ver>v0.4.0c</span>
             </div>
+            <kbd class="kbd-badge">Ctrl+]</kbd>
+          </div>
+          <div class="preview-box">
+            <img src="./assets/monocap.png" alt="monocap preview" data-zoom="./assets/monocap.png" loading="lazy" />
           </div>
           <p class="card-desc" data-i18n="descMonocap">
-            Аппаратный буфер отката в RAM (NVENC / AMF / QSV, 3 дорожки WASAPI, 0 износа SSD) и DXGI-скриншоты с аннотациями (стрелки, овал, перо, размытие) в одном окне.
+            Аппаратный буфер отката в RAM (NVENC / AMF / QSV, 3 дорожки WASAPI, 0 износа SSD) и DXGI-скриншоты с аннотациями в одном окне.
           </p>
-          <div class="preview-box">
-            <img src="./assets/monocap.png" alt="monocap preview" data-zoom="./assets/monocap.png" />
-          </div>
           <div class="tags mono">
             <span class="tag">NVENC Replay</span>
             <span class="tag">RAM Ring</span>
             <span class="tag">DXGI Shots</span>
             <span class="tag">Annotations</span>
           </div>
-          <div class="card-actions">
-            <a class="btn btn-primary" data-dl href="https://github.com/panicattack123123/monocap/releases/latest" target="_blank" rel="noopener" data-i18n="btnDownload">Скачать .exe</a>
-            <a class="btn btn-ghost mono" href="https://github.com/panicattack123123/monocap" target="_blank" rel="noopener">GitHub</a>
+          <div class="card-footer">
+            <a class="btn btn-calm" data-dl href="https://github.com/panicattack123123/monocap/releases/latest" target="_blank" rel="noopener" data-i18n="btnDownload">Скачать .exe</a>
+            <a class="gh-icon-btn" href="https://github.com/panicattack123123/monocap" target="_blank" rel="noopener" title="GitHub" aria-label="monocap on GitHub">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            </a>
           </div>
         </article>
       </div>
+    </section>
 
-      <div class="core-strip" id="core">
+    <!-- #compare — COMPARISON + ALL SUITE HOTKEYS -->
+    <section class="section" id="compare">
+      <div class="section-head">
         <div>
-          <div class="mono" style="font-size:14px;font-weight:600">mono-core</div>
+          <div class="section-label mono" data-i18n="cmpEyebrow">СРАВНЕНИЕ</div>
+          <h2 data-i18n="cmpTitle">mono suite против классического набора</h2>
+          <p class="section-sub" data-i18n="cmpSub">Вместо OBS/ShadowPlay + ShareX + EarTrumpet + Ditto + RGB-комбайна + VPN-клиента</p>
+        </div>
+      </div>
+
+      <div class="compare-card">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th class="mono" data-i18n="cmpColMetric">Параметр</th>
+              <th class="mono">mono suite</th>
+              <th class="mono" data-i18n="cmpColClassic">Классический набор</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-metric" data-i18n="cmpRow1K">Вес на диске</td>
+              <td class="col-mono mono" data-i18n="cmpRow1M">~50 MB (вся линейка)</td>
+              <td class="col-classic mono" data-i18n="cmpRow1C">1.5–3+ GB</td>
+            </tr>
+            <tr>
+              <td class="col-metric" data-i18n="cmpRow2K">Установщики и фон</td>
+              <td class="col-mono" data-i18n="cmpRow2M">Portable, 0 служб</td>
+              <td class="col-classic" data-i18n="cmpRow2C">6 установщиков и фоновых апдейтеров</td>
+            </tr>
+            <tr>
+              <td class="col-metric" data-i18n="cmpRow3K">Иконки в трее</td>
+              <td class="col-mono" data-i18n="cmpRow3M">1 (через monohub)</td>
+              <td class="col-classic" data-i18n="cmpRow3C">6+ разных иконок</td>
+            </tr>
+            <tr>
+              <td class="col-metric" data-i18n="cmpRow4K">Телеметрия и аккаунты</td>
+              <td class="col-mono" data-i18n="cmpRow4M">Нет, 100% локально</td>
+              <td class="col-classic" data-i18n="cmpRow4C">Логины, аналитика, реклама</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="hotkeys-strip">
+        <div class="hotkeys-head mono" data-i18n="hkTitle">ВСЕ ХОТКЕИ ЛИНЕЙКИ</div>
+        <div class="hotkeys-list">
+          <div class="hk-item">
+            <div class="hk-top"><kbd class="kbd-badge">Alt+Space</kbd><span class="hk-app mono">monobar</span></div>
+            <span class="hk-desc" data-i18n="hkBar">Буфер, заметки, калькулятор</span>
+          </div>
+          <div class="hk-item">
+            <div class="hk-top"><kbd class="kbd-badge">Alt+Wheel</kbd><span class="hk-app mono">monomix</span></div>
+            <span class="hk-desc" data-i18n="hkMix">Громкость окна под курсором</span>
+          </div>
+          <div class="hk-item">
+            <div class="hk-top"><kbd class="kbd-badge">Ctrl+Alt+E</kbd><span class="hk-app mono">monoled</span></div>
+            <span class="hk-desc" data-i18n="hkLedAmbi">Ambilight-подсветка экрана</span>
+          </div>
+          <div class="hk-item">
+            <div class="hk-top"><kbd class="kbd-badge">Ctrl+Alt+B</kbd><span class="hk-app mono">monoled</span></div>
+            <span class="hk-desc" data-i18n="hkLedMusic">Светомузыка WASAPI FFT</span>
+          </div>
+          <div class="hk-item">
+            <div class="hk-top"><kbd class="kbd-badge">Ctrl+Alt+V</kbd><span class="hk-app mono">monovpn</span></div>
+            <span class="hk-desc" data-i18n="hkVpn">Включить / выключить VPN</span>
+          </div>
+          <div class="hk-item">
+            <div class="hk-top"><kbd class="kbd-badge">Ctrl+]</kbd><span class="hk-app mono">monocap</span></div>
+            <span class="hk-desc" data-i18n="hkCapReplay">Сохранить откат из RAM</span>
+          </div>
+          <div class="hk-item">
+            <div class="hk-top"><kbd class="kbd-badge">Win+Shift+S</kbd><span class="hk-app mono">monocap</span></div>
+            <span class="hk-desc" data-i18n="hkCapRegion">Скриншот области с аннотацией</span>
+          </div>
+          <div class="hk-item">
+            <div class="hk-top"><kbd class="kbd-badge">PrtSc</kbd><span class="hk-app mono">monocap</span></div>
+            <span class="hk-desc" data-i18n="hkCapScreen">Монитор / Alt+PrtSc — окно</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- #faq — TRUST & SMARTSCREEN -->
+    <section class="section" id="faq">
+      <div class="section-head">
+        <div>
+          <div class="section-label mono">FAQ</div>
+          <h2 data-i18n="faqTitle">Частые вопросы и безопасность</h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>
+            <span data-i18n="faq1Q">Почему Windows SmartScreen показывает синее окно?</span>
+            <span class="faq-chevron mono">+</span>
+          </summary>
+          <div class="faq-body" data-i18n="faq1A">
+            Это стандартное предупреждение Windows для бесплатных open-source .exe без дорогого коммерческого EV-сертификата подписи. Нажмите «Подробнее» → «Выполнить в любом случае». Весь исходный код полностью открыт на GitHub — любой файл можно проверить на VirusTotal или собрать из исходников самостоятельно.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span data-i18n="faq2Q">Безопасно ли это? Собираете ли вы данные?</span>
+            <span class="faq-chevron mono">+</span>
+          </summary>
+          <div class="faq-body" data-i18n="faq2A">
+            Ноль телеметрии, никаких аккаунтов и облачных серверов. Все данные — история буфера, статистика экранного времени, конфиги VPN и настройки — хранятся строго локально на вашем ПК. Единственный опциональный сетевой запрос — тихая проверка свежих релизов на GitHub API (можно отключить в настройках).
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span data-i18n="faq3Q">У меня уже скачаны утилиты mono. Что будет при запуске monohub?</span>
+            <span class="faq-chevron mono">+</span>
+          </summary>
+          <div class="faq-body" data-i18n="faq3A">
+            monohub автоматически найдёт уже установленные или запущенные файлы (включая внешние папки, автозапуск и Планировщик задач), отметит их бейджем ext и не будет скачивать повторно. При выходе новой версии он аккуратно обновит бинарник по его фактическому пути.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span data-i18n="faq4Q">Будет ли работать на Windows 10?</span>
+            <span class="faq-chevron mono">+</span>
+          </summary>
+          <div class="faq-body" data-i18n="faq4A">
+            Линейка проектировалась под Windows 11 (нативные DWM-скругления окон, тёмный хром, WinRT BLE), поэтому на Windows 10 часть визуальных эффектов и системных функций может работать ограниченно.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- #core -->
+    <section class="section" id="core" style="padding-top:16px;padding-bottom:28px;">
+      <div class="core-strip">
+        <div>
+          <div class="mono" style="font-size:14.5px;font-weight:600">mono-core</div>
           <p data-i18n="coreDesc">
-            Общий Rust-крейт, на котором построены все 5 приложений: палитра Monochrome Glass, шрифты, Win32 DWM/tray/single-instance хелперы и тихий апдейтер без попапов.
+            Общий Rust-крейт, на котором построены monohub и все 6 утилит: палитра Monochrome Glass, шрифты, Win32 DWM/tray/single-instance хелперы, автоскрытие иконок трея и тихий апдейтер без попапов.
           </p>
         </div>
         <a class="btn btn-ghost mono" href="https://github.com/panicattack123123/mono-core" target="_blank" rel="noopener">panicattack123123/mono-core →</a>
@@ -699,58 +1261,176 @@
   </main>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
-    <img id="lightboxImg" src="" alt="Preview" />
+    <img id="lightboxImg" src="" alt="Preview" style="display:none" />
+    <video id="lightboxVid" autoplay loop muted playsinline controls style="display:none"></video>
   </div>
 
   <script>
     const OWNER = 'panicattack123123';
+    const LANG_STORAGE_KEY = 'mono_lang_v1';
+    const CACHE_KEY = 'mono_releases_cache_v1';
+    const CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes
+    const SUITE_REPOS = ['monohub', 'monobar', 'monomix', 'monotrack', 'monoled', 'monovpn', 'monocap'];
+    const STAR_REPOS = new Set([...SUITE_REPOS, 'mono-core', 'mono']);
+
     const I18N = {
       ru: {
+        pageTitle: 'mono — monohub и 6 нативных утилит для Windows 11',
         navApps: 'Утилиты',
-        navCore: 'mono-core',
-        heroTitle: 'Минималистичные утилиты для Windows без лишнего.',
-        heroSub: 'Шесть быстрых нативных приложений в едином стиле Monochrome Glass: буфер обмена, микшер звука, трекер времени, управление LED-лентой, VPN-клиент и откаты + скриншоты. Один .exe — без Electron и установщиков.',
-        heroCta: 'Выбрать и скачать',
-        statApps: 'приложений',
+        navCompare: 'Сравнение',
+        heroTitle: 'Вся линейка mono в одном окне.',
+        heroSub: 'Замените тяжёлые программы на 6 ультралёгких утилит в стиле Monochrome Glass через единый monohub — без установщиков, Electron и телеметрии.',
+        heroCtaHub: 'Скачать monohub',
+        heroCtaApps: 'Утилиты по отдельности ↓',
+        heroCaption: 'Portable .exe · ~7 MB · MIT · без установки',
+        statHubCount: '1 хаб + 6',
+        statApps: 'утилит',
         statBin: 'один .exe',
+        statBloat: 'Electron / телеметрии',
+        hubEyebrow: 'ТОЧКА ВХОДА',
+        hubTitle: 'Почему лучше начинать с monohub',
+        hub1Title: 'Установка и обновления в 1 клик',
+        hub1Desc: 'Сам скачивает, проверяет и безопасно обновляет все утилиты напрямую с GitHub Releases.',
+        hub2Title: 'Одна иконка в трее',
+        hub2Desc: 'Сворачивает все 6 запущенных утилит в одну иконку monohub. При закрытии хаба иконки возвращаются.',
+        hub3Title: 'Умный поиск без дублей',
+        hub3Desc: 'Находит уже установленные и запущенные утилиты на ПК (включая внешние папки) и не качает их повторно.',
+        hub4Title: 'Единый контроль',
+        hub4Desc: 'Живое потребление RAM, iOS-тумблеры запуска, автозапуск и пакетные команды («Запустить все» / «Стоп все»).',
         appsEyebrow: 'КОЛЛЕКЦИЯ',
-        appsTitle: 'Все утилиты mono suite',
+        appsTitle: '6 утилит mono suite',
+        appsSub: 'Можно скачать по отдельности, если нужна только одна утилита',
         appsHint: 'Ссылки на .exe подтягиваются с GitHub Releases автоматически',
         btnDownload: 'Скачать .exe',
-        descMonobar: 'Быстрый менеджер буфера обмена (текст, скриншоты, файлы), заметки, мгновенный калькулятор, таймеры и секундомер по Alt+Space.',
+        descMonobar: 'Быстрый менеджер буфера обмена (текст, скриншоты, файлы), заметки, мгновенный калькулятор, таймеры и секундомер.',
         descMonomix: 'Поканальный WASAPI-микшер громкости приложений, авто-дакинг под голос/звонки, быстрый свитч устройств и монохромный OSD.',
         descMonotrack: 'Минималистичный трекер экранного времени Windows с разбивкой по сайтам, категориями, медиа-байпасом AFK и локальной базой без телеметрии.',
-        descMonoled: 'Контроллер Bluetooth LE LED-лент (ELK-BLEDOM / Lotus Lantern) с нативным GDI Ambilight (<0.5 мс/кадр) и цветомузыкой через WASAPI Loopback FFT.',
-        descMonovpn: 'Чистый десктопный VPN-клиент на базе sing-box: VLESS/Reality, VMess, Shadowsocks, Trojan, Hysteria2 и TUIC. Режимы TUN и системного прокси, умный роутинг РФ/LAN напрямую, живой монитор трафика по приложениям и авто-загрузка ядра sing-box.',
-        descMonocap: 'Аппаратный буфер отката в RAM (NVENC / AMF / QSV, 3 дорожки WASAPI, 0 износа SSD) и DXGI-скриншоты с аннотациями (стрелки, овал, перо, размытие) в одном окне.',
-        coreDesc: 'Общий Rust-крейт, на котором построены все 6 приложений: палитра Monochrome Glass, шрифты, Win32 DWM/tray/single-instance хелперы и тихий апдейтер без попапов.'
+        descMonoled: 'Контроллер Bluetooth LE LED-лент (ELK-BLEDOM / Lotus Lantern) с нативным GDI Ambilight (<0.5 мс/кадр) и светомузыкой через WASAPI Loopback FFT.',
+        descMonovpn: 'Чистый VPN-клиент на базе sing-box: VLESS/Reality, VMess, Shadowsocks, Trojan, Hysteria2 и TUIC. TUN и прокси, умный роутинг и живой монитор трафика.',
+        descMonocap: 'Аппаратный буфер отката в RAM (NVENC / AMF / QSV, 3 дорожки WASAPI, 0 износа SSD) и DXGI-скриншоты с аннотациями в одном окне.',
+        cmpEyebrow: 'СРАВНЕНИЕ',
+        cmpTitle: 'mono suite против классического набора',
+        cmpSub: 'Вместо OBS/ShadowPlay + ShareX + EarTrumpet + Ditto + RGB-комбайна + VPN-клиента',
+        cmpColMetric: 'Параметр',
+        cmpColClassic: 'Классический набор',
+        cmpRow1K: 'Вес на диске',
+        cmpRow1M: '~50 MB (вся линейка)',
+        cmpRow1C: '1.5–3+ GB',
+        cmpRow2K: 'Установщики и фон',
+        cmpRow2M: 'Portable, 0 служб',
+        cmpRow2C: '6 установщиков и фоновых апдейтеров',
+        cmpRow3K: 'Иконки в трее',
+        cmpRow3M: '1 (через monohub)',
+        cmpRow3C: '6+ разных иконок',
+        cmpRow4K: 'Телеметрия и аккаунты',
+        cmpRow4M: 'Нет, 100% локально',
+        cmpRow4C: 'Логины, аналитика, реклама',
+        hkTitle: 'ВСЕ ХОТКЕИ ЛИНЕЙКИ',
+        hkBar: 'Буфер, заметки, калькулятор',
+        hkMix: 'Громкость окна под курсором',
+        hkLedAmbi: 'Ambilight-подсветка экрана',
+        hkLedMusic: 'Светомузыка WASAPI FFT',
+        hkVpn: 'Включить / выключить VPN',
+        hkCapReplay: 'Сохранить откат из RAM',
+        hkCapRegion: 'Скриншот области с аннотацией',
+        hkCapScreen: 'Монитор / Alt+PrtSc — окно',
+        faqTitle: 'Частые вопросы и безопасность',
+        faq1Q: 'Почему Windows SmartScreen показывает синее окно?',
+        faq1A: 'Это стандартное предупреждение Windows для бесплатных open-source .exe без дорогого коммерческого EV-сертификата подписи. Нажмите «Подробнее» → «Выполнить в любом случае». Весь исходный код полностью открыт на GitHub — любой файл можно проверить на VirusTotal или собрать из исходников самостоятельно.',
+        faq2Q: 'Безопасно ли это? Собираете ли вы данные?',
+        faq2A: 'Ноль телеметрии, никаких аккаунтов и облачных серверов. Все данные — история буфера, статистика экранного времени, конфиги VPN и настройки — хранятся строго локально на вашем ПК. Единственный опциональный сетевой запрос — тихая проверка свежих релизов на GitHub API (можно отключить в настройках).',
+        faq3Q: 'У меня уже скачаны утилиты mono. Что будет при запуске monohub?',
+        faq3A: 'monohub автоматически найдёт уже установленные или запущенные файлы (включая внешние папки, автозапуск и Планировщик задач), отметит их бейджем ext и не будет скачивать повторно. При выходе новой версии он аккуратно обновит бинарник по его фактическому пути.',
+        faq4Q: 'Будет ли работать на Windows 10?',
+        faq4A: 'Линейка проектировалась под Windows 11 (нативные DWM-скругления окон, тёмный хром, WinRT BLE), поэтому на Windows 10 часть визуальных эффектов и системных функций может работать ограниченно.',
+        coreDesc: 'Общий Rust-крейт, на котором построены monohub и все 6 утилит: палитра Monochrome Glass, шрифты, Win32 DWM/tray/single-instance хелперы, автоскрытие иконок трея и тихий апдейтер без попапов.'
       },
       en: {
+        pageTitle: 'mono — monohub & 6 native Rust utilities for Windows 11',
         navApps: 'Utilities',
-        navCore: 'mono-core',
-        heroTitle: 'Minimalist Windows utilities, zero bloat.',
-        heroSub: 'Six fast native Rust apps unified by the Monochrome Glass design language: clipboard manager, audio mixer, screen-time tracker, BLE LED controller, sing-box VPN client, and instant replay + screenshots. Single portable .exe — no Electron, no installers.',
-        heroCta: 'Browse & Download',
+        navCompare: 'Compare',
+        heroTitle: 'The entire mono suite in one hub.',
+        heroSub: 'Replace bloated desktop apps with 6 ultralight Monochrome Glass Rust utilities managed through monohub — zero installers, zero Electron, zero telemetry.',
+        heroCtaHub: 'Download monohub',
+        heroCtaApps: 'Individual utilities ↓',
+        heroCaption: 'Portable .exe · ~7 MB · MIT · no installer',
+        statHubCount: '1 hub + 6',
         statApps: 'utilities',
         statBin: 'single .exe',
+        statBloat: 'Electron / telemetry',
+        hubEyebrow: 'START HERE',
+        hubTitle: 'Why start with monohub',
+        hub1Title: '1-click install & updates',
+        hub1Desc: 'Downloads, verifies PE signatures, and safely updates every utility straight from GitHub Releases.',
+        hub2Title: 'Single tray icon',
+        hub2Desc: 'Collapses all 6 running utilities into one monohub tray icon. Closing the hub restores individual icons automatically.',
+        hub3Title: 'Smart zero-duplicate detection',
+        hub3Desc: 'Detects already installed or running utilities (including external folders) and never downloads duplicates.',
+        hub4Title: 'Unified control',
+        hub4Desc: 'Live RAM usage, smooth iOS toggles, Windows autostart management, and batch actions (Launch All / Stop All).',
         appsEyebrow: 'COLLECTION',
-        appsTitle: 'All mono suite utilities',
-        appsHint: 'Direct .exe download links are fetched live from GitHub Releases',
+        appsTitle: '6 mono suite utilities',
+        appsSub: 'Or grab any utility standalone if you only need one',
+        appsHint: 'Direct .exe links are fetched live from GitHub Releases',
         btnDownload: 'Download .exe',
-        descMonobar: 'Instant clipboard history (text, images, files), scratchpad notes, inline calculator, timers, and stopwatch on Alt+Space.',
+        descMonobar: 'Instant clipboard history (text, images, files), scratchpad notes, inline calculator, timers, and stopwatch.',
         descMonomix: 'Per-app WASAPI audio mixer with voice auto-ducking, instant playback device switching, volume lock, and monochrome OSD.',
         descMonotrack: 'Minimalist Windows screen-time tracker with browser site breakdown, custom categories, Media AFK bypass, and 100% local storage.',
         descMonoled: 'Bluetooth LE LED strip controller (ELK-BLEDOM / Lotus Lantern) with native GDI Ambilight (<0.5 ms/frame) and WASAPI Loopback FFT Music Sync.',
-        descMonovpn: 'Clean desktop VPN client powered by sing-box: VLESS/Reality, VMess, Shadowsocks, Trojan, Hysteria2 & TUIC. TUN and System Proxy modes, smart bypass routing, live per-app traffic monitor, and automatic sing-box core setup.',
-        descMonocap: 'Hardware-accelerated RAM instant replay buffer (NVENC / AMF / QSV, 3-track WASAPI, zero SSD wear) and DXGI screenshots with built-in annotations (arrows, ellipse, freehand, blur) in one tray app.',
-        coreDesc: 'Shared Rust crate powering all 6 utilities: Monochrome Glass palette, typography, Win32 DWM/tray/single-instance helpers, and silent zero-popup GitHub updater.'
+        descMonovpn: 'Clean desktop VPN client powered by sing-box: VLESS/Reality, VMess, Shadowsocks, Trojan, Hysteria2 & TUIC. TUN/Proxy, smart routing, and live traffic.',
+        descMonocap: 'Hardware-accelerated RAM instant replay buffer (NVENC / AMF / QSV, 3-track WASAPI, zero SSD wear) and DXGI screenshots with built-in annotations.',
+        cmpEyebrow: 'COMPARISON',
+        cmpTitle: 'mono suite vs. classic desktop stack',
+        cmpSub: 'Replacing OBS/ShadowPlay + ShareX + EarTrumpet + Ditto + RGB bloatware + VPN client',
+        cmpColMetric: 'Metric',
+        cmpColClassic: 'Classic stack',
+        cmpRow1K: 'Disk footprint',
+        cmpRow1M: '~50 MB (entire suite)',
+        cmpRow1C: '1.5–3+ GB',
+        cmpRow2K: 'Installers & services',
+        cmpRow2M: 'Portable, 0 background services',
+        cmpRow2C: '6 installers & background updaters',
+        cmpRow3K: 'Tray icons',
+        cmpRow3M: '1 (via monohub)',
+        cmpRow3C: '6+ separate icons',
+        cmpRow4K: 'Telemetry & accounts',
+        cmpRow4M: 'None, 100% local',
+        cmpRow4C: 'Logins, analytics, upsells',
+        hkTitle: 'ALL SUITE HOTKEYS',
+        hkBar: 'Clipboard, notes, calculator',
+        hkMix: 'Hovered window volume',
+        hkLedAmbi: 'Native GDI Ambilight sync',
+        hkLedMusic: 'WASAPI Loopback FFT sync',
+        hkVpn: 'Toggle VPN tunnel',
+        hkCapReplay: 'Save instant replay from RAM',
+        hkCapRegion: 'Region screenshot + annotations',
+        hkCapScreen: 'Monitor / Alt+PrtSc — window',
+        faqTitle: 'FAQ & Security',
+        faq1Q: 'Why does Windows SmartScreen show a blue warning?',
+        faq1A: 'This is the standard Windows warning for free open-source .exe binaries without an expensive commercial EV signing certificate. Click "More info" → "Run anyway". Every app is 100% open source on GitHub — you can verify binaries on VirusTotal or compile from source yourself.',
+        faq2Q: 'Is it safe? Do you collect any data?',
+        faq2A: 'Zero telemetry, zero accounts, and zero cloud servers. Clipboard history, screen-time logs, VPN configs, and settings stay strictly local on your PC. The only optional network call is a silent GitHub Releases update check (can be disabled in Settings).',
+        faq3Q: 'I already have mono utilities installed. What happens when I run monohub?',
+        faq3A: 'monohub automatically discovers existing or running binaries (including external folders, Windows Run keys, and Task Scheduler), marks them with an ext badge, and skips duplicate downloads. Updates replace the binary safely in place.',
+        faq4Q: 'Does it work on Windows 10?',
+        faq4A: 'The suite is designed for Windows 11 (native DWM rounded chrome, dark borders, WinRT BLE). Core features work on Windows 10, though some visual effects and WinRT APIs may be limited.',
+        coreDesc: 'Shared Rust crate powering monohub and all 6 utilities: Monochrome Glass palette, fonts, Win32 DWM/tray/single-instance helpers, child-tray auto-hide, and silent zero-popup updater.'
       }
     };
 
-    let lang = (navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'en';
+    // Language with localStorage persistence + navigator.language default
+    let lang = (() => {
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved === 'ru' || saved === 'en') return saved;
+      } catch (_) {}
+      return (navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'en';
+    })();
+
     const langBtn = document.getElementById('langToggle');
     function applyLang() {
       document.documentElement.lang = lang;
+      document.title = I18N[lang].pageTitle;
       langBtn.textContent = lang === 'ru' ? 'EN' : 'RU';
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -759,42 +1439,192 @@
     }
     langBtn.addEventListener('click', () => {
       lang = lang === 'ru' ? 'en' : 'ru';
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (_) {}
       applyLang();
     });
     applyLang();
 
-    // Lightbox zoom
-    const lb = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lightboxImg');
-    document.querySelectorAll('[data-zoom]').forEach(img => {
-      img.addEventListener('click', () => {
-        lbImg.src = img.getAttribute('data-zoom');
-        lb.classList.add('open');
-      });
-    });
-    lb.addEventListener('click', () => lb.classList.remove('open'));
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') lb.classList.remove('open');
+    // Hero video -> monohub.png graceful fallback
+    const heroVideo = document.getElementById('heroVideo');
+    const heroFallbackImg = document.getElementById('heroFallbackImg');
+    const heroMediaBadge = document.getElementById('heroMediaBadge');
+    let heroUsingVideo = true;
+
+    function switchHeroToImage() {
+      heroUsingVideo = false;
+      heroVideo.style.display = 'none';
+      heroFallbackImg.style.display = 'block';
+      heroMediaBadge.textContent = 'PREVIEW';
+    }
+    heroVideo.addEventListener('error', switchHeroToImage);
+    const heroSource = heroVideo.querySelector('source');
+    if (heroSource) heroSource.addEventListener('error', switchHeroToImage);
+    heroFallbackImg.addEventListener('error', () => {
+      if (!heroFallbackImg.dataset.fb) {
+        heroFallbackImg.dataset.fb = '1';
+        heroFallbackImg.src = './assets/monobar.png';
+      }
     });
 
-    // Live GitHub Releases versions & direct .exe links
-    document.querySelectorAll('[data-repo]').forEach(async card => {
-      const repo = card.getAttribute('data-repo');
-      try {
-        const res = await fetch(`https://api.github.com/repos/${OWNER}/${repo}/releases/latest`, {
-          headers: { Accept: 'application/vnd.github+json' }
-        });
-        if (!res.ok) return;
-        const rel = await res.json();
+    // monovpn screenshot -> clean schematic fallback if monovpn.png is not yet added
+    const vpnImg = document.getElementById('vpnPreviewImg');
+    const vpnFallback = document.getElementById('vpnFallback');
+    function showVpnFallback() {
+      vpnImg.style.display = 'none';
+      vpnFallback.classList.add('active');
+    }
+    vpnImg.addEventListener('error', showVpnFallback);
+    if (vpnImg.complete && vpnImg.naturalWidth === 0) showVpnFallback();
+
+    // Lightbox (supports both images and hero MP4 video)
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbVid = document.getElementById('lightboxVid');
+
+    function closeLightbox() {
+      lb.classList.remove('open');
+      lbVid.pause();
+      lbVid.removeAttribute('src');
+      lbImg.style.display = 'none';
+      lbVid.style.display = 'none';
+    }
+    function openLightboxImg(src) {
+      lbVid.style.display = 'none';
+      lbImg.src = src;
+      lbImg.style.display = 'block';
+      lb.classList.add('open');
+    }
+    function openLightboxVideo(src) {
+      lbImg.style.display = 'none';
+      lbVid.src = src;
+      lbVid.style.display = 'block';
+      lb.classList.add('open');
+      lbVid.play().catch(() => {});
+    }
+
+    document.querySelectorAll('[data-zoom]').forEach(img => {
+      img.addEventListener('click', () => openLightboxImg(img.getAttribute('data-zoom')));
+    });
+    const heroMedia = document.getElementById('heroMedia');
+    heroMedia.addEventListener('click', () => {
+      if (heroUsingVideo) {
+        openLightboxVideo('./assets/hero.mp4');
+      } else {
+        openLightboxImg(heroFallbackImg.src);
+      }
+    });
+    lb.addEventListener('click', e => {
+      if (e.target === lb || e.target === lbImg) closeLightbox();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Live GitHub Releases API + 30-min localStorage cache + total stars
+    function formatMb(bytes) {
+      if (!bytes || bytes <= 0) return '';
+      return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function applyReleaseData(data) {
+      if (!data) return;
+
+      // Apply monohub primary Hero CTA
+      const hub = data.releases && data.releases.monohub;
+      if (hub) {
+        const hubBtn = document.getElementById('hubDownloadBtn');
+        const hubMeta = document.getElementById('hubMeta');
+        if (hub.downloadUrl && hubBtn) hubBtn.href = hub.downloadUrl;
+        if (hubMeta) {
+          const parts = [hub.tag, formatMb(hub.size)].filter(Boolean);
+          if (parts.length) hubMeta.textContent = parts.join(' · ');
+        }
+      }
+
+      // Apply all 6 utility cards
+      document.querySelectorAll('[data-repo]').forEach(card => {
+        const repo = card.getAttribute('data-repo');
+        const rel = data.releases && data.releases[repo];
+        if (!rel) return;
         const verEl = card.querySelector('[data-ver]');
         const dlEl = card.querySelector('[data-dl]');
-        if (rel.tag_name && verEl) verEl.textContent = rel.tag_name;
-        const exe = (rel.assets || []).find(a => a.name && a.name.toLowerCase().endsWith('.exe'));
-        if (exe && dlEl) {
-          dlEl.href = exe.browser_download_url;
+        if (rel.tag && verEl) verEl.textContent = rel.tag;
+        if (rel.downloadUrl && dlEl) dlEl.href = rel.downloadUrl;
+      });
+
+      // Optional total GitHub stars
+      if (typeof data.totalStars === 'number' && data.totalStars > 0) {
+        const stat = document.getElementById('starsStat');
+        const cnt = document.getElementById('starsCount');
+        if (stat && cnt) {
+          cnt.textContent = `★ ${data.totalStars}`;
+          stat.classList.add('visible');
+        }
+      }
+    }
+
+    async function loadGitHubData() {
+      // 1. Check 30-minute localStorage cache first
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (raw) {
+          const cached = JSON.parse(raw);
+          if (cached && cached.ts && Date.now() - cached.ts < CACHE_TTL_MS) {
+            applyReleaseData(cached);
+            return;
+          }
+          // Render stale cache immediately while refreshing in background
+          if (cached && cached.releases) applyReleaseData(cached);
         }
       } catch (_) {}
-    });
+
+      const releases = {};
+      let anyFresh = false;
+
+      // 2. Fetch latest release for all 7 repos in parallel
+      await Promise.all(
+        SUITE_REPOS.map(async repo => {
+          try {
+            const res = await fetch(`https://api.github.com/repos/${OWNER}/${repo}/releases/latest`, {
+              headers: { Accept: 'application/vnd.github+json' }
+            });
+            if (!res.ok) return;
+            const rel = await res.json();
+            const exe = (rel.assets || []).find(a => a.name && a.name.toLowerCase().endsWith('.exe'));
+            releases[repo] = {
+              tag: rel.tag_name || '',
+              downloadUrl: exe ? exe.browser_download_url : (rel.html_url || ''),
+              size: exe ? exe.size : 0
+            };
+            anyFresh = true;
+          } catch (_) {}
+        })
+      );
+
+      // 3. Single call for total GitHub stars across mono repos
+      let totalStars = 0;
+      try {
+        const r = await fetch(`https://api.github.com/users/${OWNER}/repos?per_page=100`, {
+          headers: { Accept: 'application/vnd.github+json' }
+        });
+        if (r.ok) {
+          const list = await r.json();
+          if (Array.isArray(list)) {
+            totalStars = list
+              .filter(item => item && STAR_REPOS.has(item.name))
+              .reduce((sum, item) => sum + (item.stargazers_count || 0), 0);
+          }
+        }
+      } catch (_) {}
+
+      if (anyFresh || totalStars > 0) {
+        const payload = { ts: Date.now(), releases, totalStars };
+        applyReleaseData(payload);
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(payload)); } catch (_) {}
+      }
+    }
+
+    loadGitHubData();
   </script>
 </body>
 </html>
