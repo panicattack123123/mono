@@ -20,6 +20,7 @@ Landing page for the **mono** minimalist Windows 11 Rust utility suite — **htt
 | **[monovpn](https://github.com/panicattack123123/monovpn)** | Minimalist `sing-box` VPN client (VLESS/Reality, TUN & Proxy) | `Ctrl + Alt + V` |
 | **[monocap](https://github.com/panicattack123123/monocap)** | Hardware-accelerated RAM instant replay buffer & annotated screenshots | `Ctrl + ]` |
 | **[monopress](https://github.com/panicattack123123/monopress)** | Native GPU/CPU video compressor for Discord & Telegram size limits | `Right-click` |
+| **[monodrop](https://github.com/panicattack123123/monodrop)** | Local LAN phone ↔ PC drop feed (photos, files, links & clipboard) via QR | `Tray` |
 | **[mono-core](https://github.com/panicattack123123/mono-core)** | Shared Rust UI theme, Win32 helpers & 1-click SHA-256 auto-updater | `lib` |
 
 <sub>Made with love & Antigravity.</sub>
