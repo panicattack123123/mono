@@ -354,84 +354,23 @@
     }
     .stars-pill.visible { display: inline-flex; }
 
-    /* Hero Right: Interactive monohub UI Card */
-    .hub-frame {
-      border-radius: 8px;
+    /* Hero Right: Clean Standalone Interactive monohub Window */
+    .hub-stage {
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      overflow: hidden;
-      max-width: 430px;
-      width: 100%;
-      margin-left: auto;
-    }
-    .frame-bar {
-      height: 38px;
-      padding: 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-    .frame-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: var(--text);
-      min-width: 0;
-    }
-    .seg-tabs {
-      display: inline-flex;
-      padding: 2px;
-      border-radius: 5px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      gap: 2px;
-    }
-    .seg-btn {
-      height: 22px;
-      padding: 0 9px;
-      border-radius: 4px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 11px;
-      cursor: pointer;
-      transition: background 0.14s, color 0.14s;
-    }
-    .seg-btn:hover { color: var(--text); }
-    .seg-btn.active {
-      background: var(--accent);
-      color: var(--accent-fg);
-    }
-
-    .hub-frame-body {
       background-color: var(--stage-bg);
       background-image: radial-gradient(var(--stage-grid) 1px, transparent 1px);
       background-size: 20px 20px;
-      padding: 16px;
-      min-height: 468px;
+      padding: 20px;
+      max-width: 410px;
+      width: 100%;
+      margin-left: auto;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .hub-shot-wrap {
-      position: relative;
-      cursor: zoom-in;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid #303030;
-      box-shadow: var(--stage-shadow);
-    }
-    .hub-shot-wrap img {
-      max-height: 434px;
-      width: auto;
-      display: block;
-    }
 
-    /* Interactive Neutral Studio monohub Simulator */
+    /* Interactive Neutral Studio monohub Window */
     .sim-hub {
       width: 100%;
       max-width: 368px;
@@ -441,9 +380,7 @@
       color: var(--text);
       overflow: hidden;
       box-shadow: var(--stage-shadow);
-      display: none;
     }
-    .sim-hub.active { display: block; }
     .sim-top {
       padding: 12px 14px;
       display: flex;
@@ -1411,7 +1348,7 @@
 
     @media (max-width: 960px) {
       .hero-grid, .compare-wrap { grid-template-columns: minmax(0, 1fr); }
-      .hub-frame { margin: 0 auto; }
+      .hub-stage { margin: 0 auto; }
       .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .explorer-pane { grid-template-columns: 1fr; }
       .explorer-rail {
@@ -1499,7 +1436,7 @@
             <button class="btn btn-secondary" id="watchPromoBtn" type="button">
               <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg>
               <span data-i18n="heroCtaPromo">Промо</span>
-              <span class="btn-pill-meta mono">0:22</span>
+              <span class="btn-pill-meta mono">0:21</span>
             </button>
             <a class="btn btn-secondary" href="#apps" data-i18n="heroCtaApps">Все 8 утилит ↓</a>
           </div>
@@ -1521,51 +1458,32 @@
           </div>
         </div>
 
-        <!-- Hero Right: Crisp monohub UI + Interactive Simulator -->
-        <div class="hub-frame">
-          <div class="frame-bar mono">
-            <div class="frame-title">
-              <span class="live-dot" aria-hidden="true"></span>
-              <span>mono. · monohub</span>
-            </div>
-            <div class="seg-tabs" role="tablist" aria-label="monohub preview mode">
-              <button class="seg-btn active mono" id="hubTabInteractive" role="tab" aria-selected="true" type="button" data-i18n="tabInteractive">Интерактив</button>
-              <button class="seg-btn mono" id="hubTabShot" role="tab" aria-selected="false" type="button" data-i18n="tabScreenshot">Скриншот</button>
-            </div>
-          </div>
-
-          <div class="hub-frame-body">
-            <!-- Interactive Neutral Studio monohub widget -->
-            <div class="sim-hub active" id="simHub" aria-label="Interactive monohub preview">
-              <div class="sim-top">
-                <div class="sim-brand mono">
-                  <img src="./assets/icons/mono.svg" alt="" aria-hidden="true" />
-                  <span>mono.</span>
-                </div>
-                <div class="sim-top-right mono">
-                  <span id="simTotalRam">418 MB</span>
-                  <button class="sim-icon-btn" id="simThemeBtn" type="button" title="Sync Dark / Light theme" aria-label="Toggle Neutral Studio theme">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2"/></svg>
-                  </button>
-                  <button class="sim-icon-btn" id="simJumpHotkeys" type="button" title="Hotkeys" aria-label="Jump to hotkeys">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
-                  </button>
-                </div>
+        <!-- Hero Right: Single Clean Interactive monohub Popover -->
+        <div class="hub-stage">
+          <div class="sim-hub" id="simHub" aria-label="Interactive monohub preview">
+            <div class="sim-top">
+              <div class="sim-brand mono">
+                <img src="./assets/icons/mono.svg" alt="" aria-hidden="true" />
+                <span>mono.</span>
               </div>
-              <div class="sim-subbar">
-                <span class="mono" id="simRunningCount">8/8 запущено</span>
-                <button class="sim-batch-btn" id="simBatchBtn" type="button" data-i18n="simStopAll">Стоп все</button>
-              </div>
-              <div class="sim-rows" id="simRows"></div>
-              <div class="sim-foot mono">
-                <span id="simVer">v0.3.0</span>
-                <span data-i18n="simHint">Кликните по строке → UI</span>
+              <div class="sim-top-right mono">
+                <span id="simTotalRam">418 MB</span>
+                <button class="sim-icon-btn" id="simThemeBtn" type="button" title="Sync Dark / Light theme" aria-label="Toggle Neutral Studio theme">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2"/></svg>
+                </button>
+                <button class="sim-icon-btn" id="simJumpHotkeys" type="button" title="Hotkeys" aria-label="Jump to hotkeys">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
+                </button>
               </div>
             </div>
-
-            <!-- Genuine native monohub screenshot -->
-            <div class="hub-shot-wrap" id="hubShotWrap" style="display:none" data-zoom="./assets/monohub.png">
-              <img src="./assets/monohub.png" alt="monohub Neutral Studio popover" />
+            <div class="sim-subbar">
+              <span class="mono" id="simRunningCount">8/8 запущено</span>
+              <button class="sim-batch-btn" id="simBatchBtn" type="button" data-i18n="simStopAll">Стоп все</button>
+            </div>
+            <div class="sim-rows" id="simRows"></div>
+            <div class="sim-foot mono">
+              <span id="simVer">v0.3.0</span>
+              <span data-i18n="simHint">Кликните по строке → UI</span>
             </div>
           </div>
         </div>
@@ -1578,7 +1496,7 @@
         <div>
           <div class="section-label mono" data-i18n="showEyebrow">ПРОМО И ИНТЕРФЕЙС</div>
           <h2 data-i18n="showTitle">Вся линейка в движении и деталях</h2>
-          <p class="section-sub" data-i18n="showSub">Посмотрите 22-секундное промо-видео со звуком или переключитесь на интерактивный просмотр UI всех 9 окон</p>
+          <p class="section-sub" data-i18n="showSub">Посмотрите 21-секундное промо-видео со звуком или переключитесь на интерактивный просмотр UI всех 9 окон</p>
         </div>
       </div>
 
@@ -1587,7 +1505,7 @@
           <div class="theater-tabs" role="tablist" aria-label="Showcase mode">
             <button class="theater-tab active mono" id="theaterTabVideo" role="tab" aria-selected="true" type="button">
               <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg>
-              <span data-i18n="theaterPromo">Промо-видео · 0:22</span>
+              <span data-i18n="theaterPromo">Промо-видео · 0:21</span>
             </button>
             <button class="theater-tab mono" id="theaterTabUi" role="tab" aria-selected="false" type="button">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
@@ -1617,7 +1535,7 @@
             <div class="vc-progress" id="vcProgress" role="slider" aria-label="Video timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
               <div class="vc-track"><div class="vc-fill" id="vcFill"></div></div>
             </div>
-            <span class="vc-time mono" id="vcTime">0:00 / 0:22</span>
+            <span class="vc-time mono" id="vcTime">0:00 / 0:21</span>
             <button class="vc-btn mono" id="vcMuteBtn" type="button" aria-label="Toggle video audio">
               <svg viewBox="0 0 24 24" id="vcMuteIcon" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6m0-6 6 6"/></svg>
               <span id="vcMuteText" data-i18n="vcMuted">Без звука</span>
@@ -2146,8 +2064,6 @@
         statApps: 'нативных утилит',
         statBin: 'один portable .exe',
         statBloat: 'Electron / телеметрии',
-        tabInteractive: 'Интерактив',
-        tabScreenshot: 'Скриншот',
         simStopAll: 'Стоп все',
         simStartAll: 'Запустить все',
         simStop: 'Стоп',
@@ -2156,8 +2072,8 @@
         simHint: 'Кликните по строке → UI',
         showEyebrow: 'ПРОМО И ИНТЕРФЕЙС',
         showTitle: 'Вся линейка в движении и деталях',
-        showSub: 'Посмотрите 22-секундное промо-видео со звуком или переключитесь на интерактивный просмотр UI всех 9 окон',
-        theaterPromo: 'Промо-видео · 0:22',
+        showSub: 'Посмотрите 21-секундное промо-видео со звуком или переключитесь на интерактивный просмотр UI всех 9 окон',
+        theaterPromo: 'Промо-видео · 0:21',
         theaterUi: 'Обзор UI · 9 окон',
         vcMuted: 'Без звука',
         vcSoundOn: 'Звук вкл',
@@ -2245,8 +2161,6 @@
         statApps: 'native utilities',
         statBin: 'single portable .exe',
         statBloat: 'Electron / telemetry',
-        tabInteractive: 'Interactive',
-        tabScreenshot: 'Screenshot',
         simStopAll: 'Stop all',
         simStartAll: 'Start all',
         simStop: 'Stop',
@@ -2255,8 +2169,8 @@
         simHint: 'Click any row → inspect UI',
         showEyebrow: 'PROMO & INTERFACE',
         showTitle: 'The complete lineup in motion and detail',
-        showSub: 'Watch the 22-second Neutral Studio promo video with audio or explore all 9 native app windows interactively',
-        theaterPromo: 'Promo Video · 0:22',
+        showSub: 'Watch the 21-second Neutral Studio promo video with audio or explore all 9 native app windows interactively',
+        theaterPromo: 'Promo Video · 0:21',
         theaterUi: 'UI Explorer · 9 windows',
         vcMuted: 'Muted',
         vcSoundOn: 'Sound on',
@@ -2454,23 +2368,6 @@
     document.getElementById('simJumpHotkeys').addEventListener('click', () => {
       document.getElementById('hotkeys').scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
     });
-
-    // Hero monohub tabs (Interactive vs Screenshot)
-    const hubTabInteractive = document.getElementById('hubTabInteractive');
-    const hubTabShot = document.getElementById('hubTabShot');
-    const simHub = document.getElementById('simHub');
-    const hubShotWrap = document.getElementById('hubShotWrap');
-    function setHubTab(mode) {
-      const isSim = mode === 'sim';
-      hubTabInteractive.classList.toggle('active', isSim);
-      hubTabInteractive.setAttribute('aria-selected', String(isSim));
-      hubTabShot.classList.toggle('active', !isSim);
-      hubTabShot.setAttribute('aria-selected', String(!isSim));
-      simHub.classList.toggle('active', isSim);
-      hubShotWrap.style.display = isSim ? 'none' : 'block';
-    }
-    hubTabInteractive.addEventListener('click', () => setHubTab('sim'));
-    hubTabShot.addEventListener('click', () => setHubTab('shot'));
 
     // Full-width Theater (Promo Video vs 9-Window UI Explorer)
     const theaterTabVideo = document.getElementById('theaterTabVideo');
