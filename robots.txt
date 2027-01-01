@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://panicattack123123.github.io/mono/sitemap.xml

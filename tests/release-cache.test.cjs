@@ -41,8 +41,12 @@ async function lookup(cache, failure = new Set()) {
 }
 
 test('inline scripts parse offline', () => {
-  for (const match of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
-    assert.doesNotThrow(() => new vm.Script(match[1]));
+  for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    if (/type\s*=\s*["']application\/ld\+json["']/i.test(match[1])) {
+      assert.doesNotThrow(() => JSON.parse(match[2]));
+    } else {
+      assert.doesNotThrow(() => new vm.Script(match[2]));
+    }
   }
 });
 
