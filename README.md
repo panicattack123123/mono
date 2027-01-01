@@ -6,6 +6,7 @@ Landing page & showcase for the **mono** minimalist Windows 11 Rust utility suit
 [![Download monohub](https://img.shields.io/badge/Download-monohub_.exe-191919?style=flat-square&labelColor=121212)](https://github.com/panicattack123123/monohub/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Windows_11-191919?style=flat-square&labelColor=121212)](https://panicattack123123.github.io/mono/)
 [![License](https://img.shields.io/badge/License-MIT-191919?style=flat-square&labelColor=121212)](https://github.com/panicattack123123/monohub/blob/main/LICENSE)
+[![Support](https://img.shields.io/badge/Support-Boosty-191919?style=flat-square&labelColor=121212)](https://boosty.to/panicattack123123)
 
 <br />
 
