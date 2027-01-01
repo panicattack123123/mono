@@ -2678,54 +2678,69 @@
     }
 
     async function loadGitHubData() {
+      let cached = {};
       try {
         const raw = localStorage.getItem(CACHE_KEY);
-        if (raw) {
-          const cached = JSON.parse(raw);
-          if (cached && cached.ts && Date.now() - cached.ts < CACHE_TTL_MS) {
-            applyReleaseData(cached);
-            return;
-          }
-          if (cached && cached.releases) applyReleaseData(cached);
-        }
+        const parsed = raw && JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') cached = parsed;
       } catch (_) {}
 
-      const releases = {};
+      const releases = { ...(cached.releases || {}) };
+      // Migrate old single-timestamp caches, then track freshness per repo.
+      const releaseTs = { ...(cached.releaseTs || {}) };
+      for (const repo of SUITE_REPOS) {
+        if (releases[repo] && !releaseTs[repo]) releaseTs[repo] = cached.ts || 0;
+      }
+      let totalStars = typeof cached.totalStars === 'number' ? cached.totalStars : 0;
+      let starsTs = cached.starsTs || (typeof cached.totalStars === 'number' ? cached.ts || 0 : 0);
+      if (cached.releases || cached.totalStars !== undefined) applyReleaseData({ releases, totalStars });
+
+      const isFresh = stamp => stamp > 0 && Date.now() >= stamp && Date.now() - stamp < CACHE_TTL_MS;
+      const pending = SUITE_REPOS.filter(repo => !releases[repo] || !isFresh(releaseTs[repo]));
+      if (pending.length === 0 && isFresh(starsTs)) return;
+
       let anyFresh = false;
-      await Promise.all(SUITE_REPOS.map(async (repo) => {
+      await Promise.all(pending.map(async (repo) => {
         try {
           const res = await fetch(`https://api.github.com/repos/${OWNER}/${repo}/releases/latest`, {
             headers: { Accept: 'application/vnd.github+json' }
           });
           if (!res.ok) return;
           const rel = await res.json();
+          if (!rel || !rel.tag_name) return;
           const exe = (rel.assets || []).find(a => a.name && a.name.toLowerCase().endsWith('.exe'));
           releases[repo] = {
             tag: rel.tag_name || '',
             downloadUrl: exe ? exe.browser_download_url : (rel.html_url || ''),
             size: exe ? exe.size : 0
           };
+          releaseTs[repo] = Date.now();
           anyFresh = true;
         } catch (_) {}
       }));
 
-      let totalStars = 0;
-      try {
-        const r = await fetch(`https://api.github.com/users/${OWNER}/repos?per_page=100`, {
-          headers: { Accept: 'application/vnd.github+json' }
-        });
-        if (r.ok) {
-          const list = await r.json();
-          if (Array.isArray(list)) {
-            totalStars = list
-              .filter(item => item && STAR_REPOS.has(item.name))
-              .reduce((sum, item) => sum + (item.stargazers_count || 0), 0);
+      if (!isFresh(starsTs)) {
+        try {
+          const r = await fetch(`https://api.github.com/users/${OWNER}/repos?per_page=100`, {
+            headers: { Accept: 'application/vnd.github+json' }
+          });
+          if (r.ok) {
+            const list = await r.json();
+            if (Array.isArray(list)) {
+              totalStars = list
+                .filter(item => item && STAR_REPOS.has(item.name))
+                .reduce((sum, item) => sum + (item.stargazers_count || 0), 0);
+              starsTs = Date.now();
+              anyFresh = true;
+            }
           }
-        }
-      } catch (_) {}
+        } catch (_) {}
+      }
 
-      if (anyFresh || totalStars > 0) {
-        const payload = { ts: Date.now(), releases, totalStars };
+      if (anyFresh) {
+        // Keep stale entries and their old timestamps when the API fails.
+        // Do not renew an entire cache because just one request succeeded.
+        const payload = { releases, releaseTs, totalStars, starsTs };
         applyReleaseData(payload);
         try { localStorage.setItem(CACHE_KEY, JSON.stringify(payload)); } catch (_) {}
       }
